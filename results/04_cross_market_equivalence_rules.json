@@ -1,0 +1,177 @@
+{
+  "architecture_notes": {
+    "server_side_equivalence_fields": {
+      "cross_line_comparison": "Boolean filter & response flag on POST /api/backend/v2/edge (`cross_line_comparison: z.boolean().optional()`). Enables cross-line and cross-market fair-odds & synthetic side comparison.",
+      "added_bet_names": "Array of string (`added_bet_names: z.array(z.string()).optional()`) returned on Arbitrage, Middles, Low Hold, and Positive EV rows when legs come from synthetic/equivalent cross-markets. Client unpacks even indices (`t % 2 == 0`) to Side A (`er`) and odd indices to Side B (`en`) in `04_6sv61bt95l.js`.",
+      "all_bet_names": "Array of string (`all_bet_names: z.array(z.string())`) listing all mutually-exclusive or complementary selections participating in the de-vig / arb group.",
+      "dangerous_text_enum": {
+        "OVERTIME": "Both bets may lose if overtime happens (e.g., Pairing a Regulation/3-Way market or NHL 60-Min line against a Full-Game Incl. OT market)",
+        "TIE": "Both bets may lose if a tie happens (e.g., Pairing two 3-way Moneyline / Regulation outcomes without covering Draw)",
+        "DIFFERENT_GRADING": "Book uses different stats source or settlement rules (e.g., Opta vs official league box score on Soccer Shots/Tackles, Tennis retirement 1-ball vs 1-set vs match completion)",
+        "MUST_START": "Player must start for bet to hit (MLB pitcher action / Soccer starter-only book vs action-if-subbed book)",
+        "MUST_PLAY": "Player must play for bet to hit (DNP void vs action mismatch)",
+        "MUST_TAKE_PLACE": "Match must take place for bet to hit",
+        "ODDS_ERROR": "Verify the book's odds - potential error (Palpable error / outlier warning)"
+      }
+    }
+  },
+  "equivalence_pairs": [
+    {
+      "id": "EQ-01",
+      "family": "Soccer / Hockey 3-Way <-> Double Chance",
+      "side_a_market": "moneyline_3-way (or 1st_half_moneyline_3-way / 1st_period_moneyline_3-way)",
+      "side_a_selection": "Home (1) | Away (2) | Draw (X)",
+      "side_b_market": "double_chance (or 1st_half_double_chance / 1st_period_double_chance)",
+      "side_b_selection": "Draw or Away (X2) | Home or Draw (1X) | Home or Away (12)",
+      "mathematical_identity": "Exact complementary partition of {1, X, 2}: Home <-> Away/Draw (X2); Away <-> Home/Draw (1X); Draw <-> Home/Away (12). Zero push states.",
+      "supported_tools": [
+        "Arbitrage",
+        "Low Hold",
+        "Positive EV (cross_line_comparison)"
+      ]
+    },
+    {
+      "id": "EQ-02",
+      "family": "Draw No Bet (DNB) <-> Asian Handicap 0.0 <-> 2-Way Moneyline (Reg Time)",
+      "side_a_market": "draw_no_bet (or 1st_half_draw_no_bet)",
+      "side_a_selection": "Team A",
+      "side_b_market": "asian_handicap / point_spread / moneyline_reg_time",
+      "side_b_selection": "Team B 0.0 (PK / Pick'em)",
+      "mathematical_identity": "Exact push-equivalent 2-way partition: if score is tied at period end, both DNB and AH 0.0 settle as `Refunded` (stake returned).",
+      "supported_tools": [
+        "Arbitrage",
+        "Low Hold",
+        "Positive EV"
+      ]
+    },
+    {
+      "id": "EQ-03",
+      "family": "Soccer 3-Way Moneyline <-> Asian Handicap +/-0.5 <-> Double Chance",
+      "side_a_market": "moneyline_3-way (1X2)",
+      "side_a_selection": "Favorite (Regulation Win)",
+      "side_b_market": "asian_handicap / spread",
+      "side_b_selection": "Underdog +0.5 (identical to Double Chance Underdog or Draw)",
+      "mathematical_identity": "Favorite ML (3-Way) == Favorite -0.5; Underdog +0.5 == Double Chance (Underdog or Draw). Exact binary partition.",
+      "supported_tools": [
+        "Arbitrage",
+        "Low Hold",
+        "Positive EV"
+      ]
+    },
+    {
+      "id": "EQ-04",
+      "family": "2-Way Moneyline (Incl. OT/Extra Innings) <-> Spread / Run Line / Puck Line +/-0.5",
+      "side_a_market": "moneyline (NBA, NFL, MLB, NHL Incl. OT)",
+      "side_a_selection": "Team A Moneyline",
+      "side_b_market": "point_spread / run_line / puck_line (or period equivalents)",
+      "side_b_selection": "Team B +0.5 (or Team A ML <-> Team A -0.5 in OT-resolved games)",
+      "mathematical_identity": "In games that cannot end in a tie (MLB, NBA, NHL Incl. OT/SO), Team A ML === Team A -0.5, so Team A ML + Team B +0.5 forms an exact 2-way arb/hold. In NFL (where OT ties exist) or Regulation periods, triggers `dangerous_text: \"TIE\"` or `\"OVERTIME\"` if mismatched.",
+      "supported_tools": [
+        "Arbitrage",
+        "Low Hold",
+        "Middles",
+        "Positive EV"
+      ]
+    },
+    {
+      "id": "EQ-05",
+      "family": "3-Way Handicap (European Handicap) <-> 2-Way Half-Point Spread / Asian Handicap",
+      "side_a_market": "handicap_3-way / point_spread_3-way / puck_line_3-way",
+      "side_a_selection": "Team A -1 (3-Way, where exact 1-goal win = Tie/Lost on Team A -1)",
+      "side_b_market": "asian_handicap / point_spread / puck_line (2-Way)",
+      "side_b_selection": "Team B +1.5",
+      "mathematical_identity": "In OpticOdds grading (`docs__settlement-rules.md`): 'On a 3-way spread, a push on the favored side settles as Lost.' Therefore 3-Way `Team A -k` (integer k >= 1) wins iff margin >= k+1, which is strictly identical to 2-Way `Team A -(k + 0.5)` and complementary to 2-Way `Team B +(k + 0.5)`. Similarly 3-Way `Team B +k` wins iff margin >= -(k-1), identical to 2-Way `Team B +(k - 0.5)`.",
+      "supported_tools": [
+        "Arbitrage",
+        "Low Hold",
+        "Middles",
+        "Positive EV"
+      ]
+    },
+    {
+      "id": "EQ-06",
+      "family": "Team Clean Sheet <-> Opponent Team Total 0.5 <-> Opponent To Score",
+      "side_a_market": "team_clean_sheet (or 1st_half_team_clean_sheet)",
+      "side_a_selection": "Team A Clean Sheet = Yes | Team A Clean Sheet = No",
+      "side_b_market": "team_total / team_to_score",
+      "side_b_selection": "Team B Under 0.5 (or Team B To Score = No) | Team B Over 0.5 (or Team B To Score = Yes)",
+      "mathematical_identity": "Team A keeps a clean sheet iff Opponent (Team B) scores 0 goals (`Team B Total < 0.5`). Therefore `Team A Clean Sheet Yes` + `Team B Team Total Over 0.5` (or `Team B To Score Yes`) is an exact binary complement.",
+      "supported_tools": [
+        "Arbitrage",
+        "Low Hold",
+        "Positive EV"
+      ]
+    },
+    {
+      "id": "EQ-07",
+      "family": "Goal Scored / Half Goal Scored <-> Total Goals 0.5",
+      "side_a_market": "1st_half_goal_scored / 2nd_half_goal_scored / goal_scored",
+      "side_a_selection": "Yes | No",
+      "side_b_market": "1st_half_total_goals / 2nd_half_total_goals / total_goals",
+      "side_b_selection": "Under 0.5 | Over 0.5",
+      "mathematical_identity": "At least one goal scored (`Yes`) === `Over 0.5`; No goal scored (`No`) === `Under 0.5`.",
+      "supported_tools": [
+        "Arbitrage",
+        "Low Hold",
+        "Positive EV"
+      ]
+    },
+    {
+      "id": "EQ-08",
+      "family": "Quarter / Split Asian Lines (-0.25, +0.25, -0.75, +0.75, 2.25, 2.75) <-> Standard Half/Integer Lines",
+      "side_a_market": "asian_handicap / asian_total_goals",
+      "side_a_selection": "Over 2.25 (50% on Over 2.0, 50% on Over 2.5) or Team A -0.25 (50% PK, 50% -0.5)",
+      "side_b_market": "total_goals / double_chance / moneyline_3-way / asian_handicap",
+      "side_b_selection": "Under 2.25 (exact complement) OR Polish/Quarter Middle against Under 2.5 / Team B +0.5",
+      "mathematical_identity": "Settled via `Half Won` / `Half Lost` (`docs__settlement-rules.md`). Exact complement: `AH -0.25` <-> `AH +0.25`, `Over 2.25` <-> `Under 2.25`. Cross-line / Polish middle: `Team A -0.25` vs `Team B +0.5` (if Draw: -0.25 is Half Lost, +0.5 is full Win; distance = 0.25).",
+      "supported_tools": [
+        "Arbitrage (exact quarter match)",
+        "Middles (quarter/half-step push & Polish middles)",
+        "Low Hold"
+      ]
+    },
+    {
+      "id": "EQ-09",
+      "family": "1st Inning Run Scored (YRFI / NRFI) <-> 1st Inning Total Runs 0.5",
+      "side_a_market": "1st_inning_run_scored / yes_run_first_inning",
+      "side_a_selection": "Yes (YRFI) | No (NRFI)",
+      "side_b_market": "1st_inning_total_runs",
+      "side_b_selection": "Under 0.5 | Over 0.5",
+      "mathematical_identity": "Exact MLB 1st-inning equivalence: `1st Inning Run Scored Yes` === `1st Inning Total Runs Over 0.5`; `No` === `Under 0.5`.",
+      "supported_tools": [
+        "Arbitrage",
+        "Low Hold",
+        "Positive EV"
+      ]
+    },
+    {
+      "id": "EQ-10",
+      "family": "Player Milestone / Yes-No (To Record X+ / Anytime Scorer / Double-Double) <-> Player Alternate Over/Under (X - 0.5)",
+      "side_a_market": "player_anytime_td / player_goals / player_double_double / player_points_milestone",
+      "side_a_selection": "Player Yes (e.g., 1+ Goal / TD, or 20+ Points)",
+      "side_b_market": "player_touchdowns / player_goals / player_points (2-Way Over/Under)",
+      "side_b_selection": "Player Under 0.5 (or Player Under 19.5)",
+      "mathematical_identity": "`Player X+ Stat (Yes)` === `Player Over (X - 0.5)`, paired against `Player Under (X - 0.5)` or explicit `Player No` ONLY when both books post a 2-way market or compatible participation rules (`MUST_PLAY` / `MUST_START` warning attached if one book grades starters-only and the other grades all-in/subbed).",
+      "supported_tools": [
+        "Arbitrage",
+        "Low Hold",
+        "Positive EV (cross_line_comparison)"
+      ]
+    },
+    {
+      "id": "EQ-11",
+      "family": "Sportsbook Moneyline / Totals / Props <-> Prediction Market Binary Contracts (Kalshi / Polymarket / Prophet X / Novig)",
+      "side_a_market": "moneyline / total / player_prop (Traditional Sportsbook)",
+      "side_a_selection": "Team A Moneyline / Over X.5",
+      "side_b_market": "Prediction Market / Exchange Contract (`pm-arb`, `prophet_x`, `novig`, `kalshi`, `polymarket`)",
+      "side_b_selection": "Team A = No (or Team B = Yes) / Under X.5",
+      "mathematical_identity": "Share price `c in (0, 1)` converted to effective post-fee American odds (`no_fee_price` vs fee-adjusted `price` via Kalshi/Polymarket fee schedule in module `175900`/`289546`). Paired when `1/d_book + c_effective < 1` (or `c_yes_A + c_no_B < 100\u00a2` in `pm-arb`, gated by `ai_verifier: {score, reason}` for non-sport events).",
+      "supported_tools": [
+        "Arbitrage",
+        "Low Hold",
+        "Positive EV",
+        "Prediction Arbitrage (`/api/backend/pm-arb`)"
+      ]
+    }
+  ]
+}

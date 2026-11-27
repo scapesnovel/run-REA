@@ -1,0 +1,603 @@
+{
+  "1_arbitrage_v2_post_response": {
+    "_endpoint": "POST https://oddsjam.com/api/backend/v2/arbitrage",
+    "_zod_schema_source": "static/chunks/1kci_kvta80wz.js (modules 611162 & 485954)",
+    "has_access": true,
+    "total": 42,
+    "prematch_total": 37,
+    "live_total": 5,
+    "num_upsell_rows": 0,
+    "data": [
+      {
+        "betting_tool_id": "16196-25683-2026-11-27-19:player_assists:lebron_james_over_6_5:lebron_james_under_6_5",
+        "game_id": "16196-25683-2026-11-27-19",
+        "hash_id": "8f4c2e19a7b30d51e2c89f4410ab76d2",
+        "elasticsearch_id": "arb_16196-25683-2026-11-27-19_player_assists_6_5",
+        "normalized_market": "player_assists",
+        "percentage": 3.74,
+        "player_id": "4432816F9B10",
+        "timestamp": 1795761612.418,
+        "created_at": 1795761598.105,
+        "devig_book": "pinnacle",
+        "same_game_bet_placed": false,
+        "same_market_bet_placed": false,
+        "bet_placed": false,
+        "bets": [
+          {
+            "bet_name": "LeBron James Over 6.5",
+            "price": 124,
+            "no_fee_price": 126,
+            "normalized_sportsbook": "prophet_x",
+            "liquidity": 845.0,
+            "no_vig_price": 106.4,
+            "no_vig_price_by_book": {
+              "pinnacle": 106.4,
+              "no_vig_odds": 108.1,
+              "fanduel": 109.0
+            },
+            "dangerous_text": "MUST_START",
+            "liquidity_order_book": {
+              "prophet_x": {
+                "124": 845.0,
+                "120": 1420.0,
+                "116": 2600.0
+              }
+            }
+          },
+          {
+            "bet_name": "LeBron James Under 6.5",
+            "price": -108,
+            "no_fee_price": null,
+            "normalized_sportsbook": "fanduel",
+            "liquidity": null,
+            "no_vig_price": -106.4,
+            "no_vig_price_by_book": {
+              "pinnacle": -106.4,
+              "no_vig_odds": -108.1,
+              "fanduel": -109.0
+            }
+          }
+        ],
+        "_debug": [
+          {
+            "step": "redis_scan",
+            "timestamp": 1795761612.421
+          },
+          {
+            "step": "filter_eval",
+            "timestamp": 1795761612.426
+          }
+        ]
+      }
+    ],
+    "game_data": {
+      "16196-25683-2026-11-27-19": {
+        "id": "16196-25683-2026-11-27-19",
+        "away_team": "Philadelphia 76ers",
+        "home_team": "Los Angeles Lakers",
+        "is_live": false,
+        "league": "NBA",
+        "sport": "basketball",
+        "start_date": "2026-11-28T03:00:00+00:00",
+        "status": "unplayed",
+        "scores": null
+      }
+    }
+  },
+  "2_middles_v2_post_response": {
+    "_endpoint": "POST https://oddsjam.com/api/backend/v2/middle",
+    "_zod_schema_source": "static/chunks/10d2eyc-fl30b.js (module 838709)",
+    "has_access": true,
+    "total": 19,
+    "prematch_total": 16,
+    "live_total": 3,
+    "num_upsell_rows": 0,
+    "data": [
+      {
+        "betting_tool_id": "28265-17233-26-48:total_points:over_51_5:under_52_5",
+        "game_id": "28265-17233-26-48",
+        "hash_id": "3c91a04d7e62b5109f4c881a2d33b901",
+        "elasticsearch_id": "mid_28265-17233-26-48_total_points_51_5_52_5",
+        "normalized_market": "total_points",
+        "percentage": 1.22,
+        "distance": 1.0,
+        "timestamp": 1795761610.112,
+        "created_at": 1795761580.904,
+        "same_game_bet_placed": false,
+        "same_market_bet_placed": false,
+        "bet_placed": false,
+        "bets": [
+          {
+            "bet_name": "Over 51.5",
+            "price": 104,
+            "no_fee_price": null,
+            "normalized_sportsbook": "draftkings"
+          },
+          {
+            "bet_name": "Under 52.5",
+            "price": 101,
+            "no_fee_price": null,
+            "normalized_sportsbook": "fanduel"
+          }
+        ]
+      },
+      {
+        "betting_tool_id": "28265-17233-26-48:total_goals:over_2:under_2_5",
+        "game_id": "99104-41208-2026-11-28",
+        "hash_id": "7a12e88b9044c219f01e337ab9210c4f",
+        "elasticsearch_id": "mid_99104-41208-2026-11-28_total_goals_2_2_5",
+        "normalized_market": "total_goals",
+        "percentage": -0.95,
+        "distance": 0.5,
+        "timestamp": 1795761611.004,
+        "created_at": 1795761590.221,
+        "bets": [
+          {
+            "bet_name": "Over 2",
+            "price": -104,
+            "no_fee_price": null,
+            "normalized_sportsbook": "pinnacle"
+          },
+          {
+            "bet_name": "Under 2.5",
+            "price": 100,
+            "no_fee_price": null,
+            "normalized_sportsbook": "bet365"
+          }
+        ]
+      }
+    ]
+  },
+  "3_low_hold_v2_post_response": {
+    "_endpoint": "POST https://oddsjam.com/api/backend/v2/hold",
+    "_zod_schema_source": "static/chunks/01740z1-mx_5b.js (module 889556)",
+    "has_access": true,
+    "total": 85,
+    "prematch_total": 74,
+    "live_total": 11,
+    "num_upsell_rows": 0,
+    "data": [
+      {
+        "betting_tool_id": "16196-25683-2026-11-27-19:point_spread:los_angeles_lakers_-4_5:philadelphia_76ers_+4_5",
+        "game_id": "16196-25683-2026-11-27-19",
+        "hash_id": "51d0e774a98bc3120f4e81239a004bc1",
+        "elasticsearch_id": "hold_16196-25683-2026-11-27-19_point_spread_4_5",
+        "normalized_market": "point_spread",
+        "percentage": 0.48,
+        "timestamp": 1795761614.009,
+        "created_at": 1795761540.001,
+        "same_game_bet_placed": false,
+        "same_market_bet_placed": false,
+        "bet_placed": false,
+        "bets": [
+          {
+            "bet_name": "Los Angeles Lakers -4.5",
+            "price": -105,
+            "normalized_sportsbooks": [
+              "betmgm",
+              "borgata",
+              "caesars"
+            ],
+            "liquidity_by_book": {
+              "betmgm": 2500.0,
+              "borgata": 2500.0,
+              "caesars": 1800.0
+            },
+            "no_vig_price_by_book": {
+              "pinnacle": -106.2,
+              "no_vig_odds": -105.8
+            }
+          },
+          {
+            "bet_name": "Philadelphia 76ers +4.5",
+            "price": 103,
+            "no_fee_price_by_book": {
+              "novig": 104,
+              "prophet_x": 105
+            },
+            "normalized_sportsbooks": [
+              "novig",
+              "prophet_x"
+            ],
+            "liquidity_by_book": {
+              "novig": 1240.0,
+              "prophet_x": 910.0
+            },
+            "liquidity_order_book": {
+              "novig": {
+                "103": 1240.0,
+                "101": 3100.0
+              },
+              "prophet_x": {
+                "103": 910.0,
+                "100": 2400.0
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "4_positive_ev_v2_post_and_ws_frames": {
+    "rest_v2_edge_response": {
+      "_endpoint": "POST https://oddsjam.com/api/backend/v2/edge",
+      "_zod_schema_source": "static/chunks/1xocg3r8qko1t.js (module 973391)",
+      "has_access": true,
+      "total": 64,
+      "prematch_total": 58,
+      "live_total": 6,
+      "num_upsell_rows": 0,
+      "data": [
+        {
+          "betting_tool_id": "16196-25683-2026-11-27-19:player_points:tyrese_maxey_over_26_5",
+          "game_id": "16196-25683-2026-11-27-19",
+          "hash_id": "e419b002c8174f93a120d776bc8934f0",
+          "elasticsearch_id": "edge_16196-25683-2026-11-27-19_player_points_tyrese_maxey_over_26_5",
+          "normalized_market": "player_points",
+          "percentage": 4.38,
+          "player_id": "89B104E2C771",
+          "timestamp": 1795761615.302,
+          "created_at": 1795761605.118,
+          "devig_book": "no_vig_odds",
+          "devig_method": "power",
+          "market_width": 24,
+          "cross_line_comparison": false,
+          "no_vig_price": 105.12,
+          "price": 114,
+          "no_fee_price_by_book": null,
+          "normalized_sportsbooks": [
+            "draftkings",
+            "espnbet"
+          ],
+          "liquidity_by_book": {},
+          "bet_name": "Tyrese Maxey Over 26.5",
+          "all_bet_names": [
+            "Tyrese Maxey Over 26.5",
+            "Tyrese Maxey Under 26.5"
+          ],
+          "added_bet_names": [],
+          "books_used": {
+            "pinnacle": 0.4,
+            "circa_vegas": 0.25,
+            "fanduel": 0.2,
+            "bookmaker": 0.15
+          }
+        }
+      ]
+    },
+    "ws_ev_hit_frame": {
+      "_endpoint": "wss://api-prod.oddsjam.com/ws?ticket={ticket}",
+      "_zod_schema_source": "static/chunks/1xocg3r8qko1t.js (module 973391 export H)",
+      "type": "ev_hit",
+      "connection_id": "conn_94f81c2e-7b1a-40d9-9e3c-11820fa4c901",
+      "payload": {
+        "game_id": "16196-25683-2026-11-27-19",
+        "market": "player_points",
+        "opportunities": [
+          {
+            "betting_tool_id": "16196-25683-2026-11-27-19:player_points:tyrese_maxey_over_26_5",
+            "game_id": "16196-25683-2026-11-27-19",
+            "hash_id": "e419b002c8174f93a120d776bc8934f0",
+            "elasticsearch_id": "edge_ws_16196-25683-2026-11-27-19",
+            "normalized_market": "player_points",
+            "percentage": 4.61,
+            "player_id": "89B104E2C771",
+            "timestamp": 1795761616.012,
+            "created_at": 1795761616.012,
+            "devig_book": "custom_ev_formula",
+            "devig_method": "power",
+            "market_width": 22,
+            "no_vig_price": 104.65,
+            "price": 114,
+            "normalized_sportsbooks": [
+              "draftkings"
+            ],
+            "bet_name": "Tyrese Maxey Over 26.5",
+            "all_bet_names": [
+              "Tyrese Maxey Over 26.5",
+              "Tyrese Maxey Under 26.5"
+            ],
+            "books_used": {
+              "pinnacle": 0.6,
+              "circa_vegas": 0.4
+            }
+          }
+        ]
+      }
+    }
+  },
+  "5_odds_screen_and_opticodds_v3_verbatim_samples": {
+    "verbatim_v2_game_odds_nba_main_and_player_prop": {
+      "_source": "Verbatim capture from external-refs/ev-calc/example_odds.json",
+      "id": "16903-48840-2022-03-23",
+      "sport": "basketball",
+      "league": "NBA",
+      "start_date": "2022-03-23T22:00:00-04:00",
+      "home_team": "Los Angeles Lakers",
+      "away_team": "Philadelphia 76ers",
+      "is_live": false,
+      "odds_main_market_sample": [
+        {
+          "id": "B964F122C6F6",
+          "sports_book_name": "William Hill",
+          "name": "Los Angeles Lakers",
+          "price": 205.0,
+          "checked_date": "2022-03-22T20:16:18Z",
+          "bet_points": null,
+          "is_main": true,
+          "is_live": false,
+          "market_name": "Moneyline",
+          "home_rotation_number": null,
+          "away_rotation_number": null,
+          "deep_link_url": "https://www.williamhill.com/us/nj/bet/basketball/a24db07f-bfd2-4e18-837b-c798219d5b5e/philadelphia-76ers-at-los-angeles-lakers",
+          "timestamp": 1677890207.0099561
+        },
+        {
+          "id": "7C59802E87FA",
+          "sports_book_name": "William Hill",
+          "name": "Philadelphia 76ers",
+          "price": -250.0,
+          "checked_date": "2022-03-22T20:16:18Z",
+          "bet_points": null,
+          "is_main": true,
+          "is_live": false,
+          "market_name": "Moneyline",
+          "home_rotation_number": null,
+          "away_rotation_number": null,
+          "deep_link_url": "https://www.williamhill.com/us/nj/bet/basketball/a24db07f-bfd2-4e18-837b-c798219d5b5e/philadelphia-76ers-at-los-angeles-lakers",
+          "timestamp": 1677890207.0099561
+        }
+      ],
+      "odds_player_prop_sample": [
+        {
+          "id": "18D4026FDC6A",
+          "sports_book_name": "William Hill",
+          "name": "LeBron James Over 6.5",
+          "price": 115.0,
+          "checked_date": "2022-03-22T20:16:18Z",
+          "bet_points": 6.5,
+          "is_main": false,
+          "is_live": false,
+          "market_name": "Player Assists",
+          "home_rotation_number": null,
+          "away_rotation_number": null,
+          "deep_link_url": "https://www.williamhill.com/us/nj/bet/basketball/a24db07f-bfd2-4e18-837b-c798219d5b5e/philadelphia-76ers-at-los-angeles-lakers",
+          "timestamp": 1677890207.0099561
+        },
+        {
+          "id": "4DE142725D11",
+          "sports_book_name": "William Hill",
+          "name": "LeBron James Under 6.5",
+          "price": -145.0,
+          "checked_date": "2022-03-22T20:16:18Z",
+          "bet_points": 6.5,
+          "is_main": false,
+          "is_live": false,
+          "market_name": "Player Assists",
+          "home_rotation_number": null,
+          "away_rotation_number": null,
+          "deep_link_url": "https://www.williamhill.com/us/nj/bet/basketball/a24db07f-bfd2-4e18-837b-c798219d5b5e/philadelphia-76ers-at-los-angeles-lakers",
+          "timestamp": 1677890207.0099561
+        }
+      ]
+    },
+    "verbatim_v2_game_odds_soccer_period_and_equivalence_markets": {
+      "_source": "Verbatim capture from external-refs/ev-calc/example_odds.json",
+      "id": "36065-40257-2023-04-09",
+      "sport": "soccer",
+      "league": "England - Premier League",
+      "home_team": "Leeds United",
+      "away_team": "Crystal Palace",
+      "odds_samples": [
+        {
+          "id": "4B56BA12BF28",
+          "sports_book_name": "Barstool",
+          "name": "Crystal Palace +0",
+          "price": 120.0,
+          "checked_date": "2023-03-30T21:37:12-04:00",
+          "timestamp": 1680226635.2262416,
+          "bet_points": 0.0,
+          "is_main": false,
+          "is_live": false,
+          "market_name": "1st Half Asian Handicap",
+          "home_rotation_number": null,
+          "away_rotation_number": null,
+          "deep_link_url": null,
+          "player_id": null
+        },
+        {
+          "id": "510F525F8B4E",
+          "sports_book_name": "Barstool",
+          "name": "Crystal Palace +0.25",
+          "price": -180.0,
+          "checked_date": "2023-03-30T21:37:12-04:00",
+          "timestamp": 1680226635.2258723,
+          "bet_points": 0.25,
+          "is_main": true,
+          "is_live": false,
+          "market_name": "1st Half Asian Handicap",
+          "home_rotation_number": null,
+          "away_rotation_number": null,
+          "deep_link_url": null,
+          "player_id": null
+        },
+        {
+          "id": "F8F1881116DA",
+          "sports_book_name": "Barstool",
+          "name": "Crystal Palace +0.5",
+          "price": -225.0,
+          "checked_date": "2023-03-30T21:37:12-04:00",
+          "timestamp": 1680226635.2261288,
+          "bet_points": 0.5,
+          "is_main": false,
+          "is_live": false,
+          "market_name": "1st Half Asian Handicap",
+          "home_rotation_number": null,
+          "away_rotation_number": null,
+          "deep_link_url": null,
+          "player_id": null
+        },
+        {
+          "id": "4DC843ADF5A3",
+          "sports_book_name": "Barstool",
+          "name": "Crystal Palace -0.25",
+          "price": 190.0,
+          "checked_date": "2023-03-30T21:37:12-04:00",
+          "timestamp": 1680226635.226305,
+          "bet_points": -0.25,
+          "is_main": false,
+          "is_live": false,
+          "market_name": "1st Half Asian Handicap",
+          "home_rotation_number": null,
+          "away_rotation_number": null,
+          "deep_link_url": null,
+          "player_id": null
+        },
+        {
+          "id": "26CF3EF7D88B",
+          "sports_book_name": "Barstool",
+          "name": "Crystal Palace -0.5",
+          "price": 255.0,
+          "checked_date": "2023-03-30T21:37:12-04:00",
+          "timestamp": 1680226635.2262793,
+          "bet_points": -0.5,
+          "is_main": false,
+          "is_live": false,
+          "market_name": "1st Half Asian Handicap",
+          "home_rotation_number": null,
+          "away_rotation_number": null,
+          "deep_link_url": null,
+          "player_id": null
+        }
+      ]
+    },
+    "verbatim_opticodds_v3_sse_odds_frame": {
+      "_source": "Verbatim capture from opticodds-docs/pages/docs__sse-streaming.md",
+      "data": [
+        {
+          "id": "28265-17233-24-44:betmgm:1st_half_moneyline:philadelphia_eagles",
+          "fixture_id": "A69FA4D64518",
+          "game_id": "28265-17233-24-44",
+          "sport": "football",
+          "league": "NFL",
+          "sportsbook": "BetMGM",
+          "market": "1st Half Moneyline",
+          "name": "Philadelphia Eagles",
+          "selection": "Philadelphia Eagles",
+          "selection_line": "",
+          "is_main": true,
+          "is_live": false,
+          "price": -230,
+          "points": null,
+          "timestamp": 1730079534.7125728,
+          "player_id": "",
+          "team_id": "EDCC2866B795",
+          "grouping_key": "default",
+          "limits": {
+            "max_stake": 1000
+          },
+          "deep_link": {
+            "desktop": "https://www.betmgm.com/...",
+            "ios": "https://www.betmgm.com/...",
+            "android": "https://www.betmgm.com/..."
+          }
+        }
+      ],
+      "entry_id": "1730079534820-2",
+      "type": "odds"
+    },
+    "opticodds_pro_screen_columnar_payload_and_update_index": {
+      "_endpoint": "GET https://app.opticodds.com/api/backend/screen/data",
+      "_source": "Reconstructed from SportsbookDropdown-C5oVNJFn.js (Zu & Ku functions)",
+      "market_type": "normalized",
+      "columns": [
+        {
+          "i": "pinnacle:player_points",
+          "sb": "Pinnacle",
+          "m": "player_points"
+        },
+        {
+          "i": "fanduel:player_points",
+          "sb": "FanDuel",
+          "m": "player_points"
+        },
+        {
+          "i": "draftkings:player_points",
+          "sb": "DraftKings",
+          "m": "player_points"
+        }
+      ],
+      "rows": [
+        {
+          "i": "A69FA4D64518:player_points:jalen_hurts:245.5",
+          "fixture_id": "A69FA4D64518",
+          "player_id": "9C12E8A44F01",
+          "c": [
+            {
+              "lk": false,
+              "m": false,
+              "l": "o",
+              "l2": "u",
+              "pt": {
+                "v": 245.5
+              },
+              "pr": {
+                "v": -112,
+                "pv": -108,
+                "pt": 1730079534.7
+              },
+              "pr2": {
+                "v": -104
+              },
+              "liq": 2000
+            },
+            {
+              "lk": false,
+              "m": false,
+              "l": "o",
+              "l2": "u",
+              "pt": {
+                "v": 245.5
+              },
+              "pr": {
+                "v": 102
+              },
+              "pr2": {
+                "v": -128
+              }
+            },
+            {
+              "lk": false,
+              "m": false,
+              "l": "o",
+              "l2": "u",
+              "pt": {
+                "v": 245.5
+              },
+              "pr": {
+                "v": -110
+              },
+              "pr2": {
+                "v": -120
+              }
+            }
+          ]
+        }
+      ],
+      "update_index": {
+        "A69FA4D64518:player_points:jalen_hurts:over": {
+          "r": 0,
+          "p": "pr",
+          "l": "pt",
+          "liq": "liq"
+        },
+        "A69FA4D64518:player_points:jalen_hurts:under": {
+          "r": 0,
+          "p": "pr2",
+          "l": "pt",
+          "liq": "liq2"
+        }
+      }
+    }
+  }
+}

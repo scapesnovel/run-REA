@@ -1,0 +1,59 @@
+{
+  "1_core_odds_conversions": {
+    "source_modules": "OddsJam chunk `812492` & `998874`; OpticOdds chunk `odds-DKsJKMv3.js` & `SportsbookDropdown-C5oVNJFn.js`",
+    "american_to_decimal": "d(A) = A > 0 ? 1 + A / 100 : 1 - 100 / A",
+    "decimal_to_american": "A(d) = d >= 2 ? (d - 1) * 100 : -100 / (d - 1)",
+    "american_to_implied_prob": "q(A) = A >= 0 ? 100 / (A + 100) : |A| / (|A| + 100) = 1 / d(A)",
+    "prob_to_american": "A(p) = p <= 0.5 ? ((1 - p) / p) * 100 : -(p / (1 - p)) * 100"
+  },
+  "2_devigging_and_positive_ev_formulas": {
+    "source_modules": "OpticOdds `SportsbookDropdown-C5oVNJFn.js` (`sa`, `ra`, `oa`), OddsJam `40t9xngo_z2uv.js` (module `650610`), `227s3ofnba0l1.js` (`eE`, `eP`, `ej`)",
+    "overround_sum": "S = sum_{i=1..n} q_i, vig = S - 1",
+    "methods": {
+      "multiplicative": "p_i = q_i / S",
+      "additive": "p_i = q_i - (S - 1) / n",
+      "power_default": "Solve sum_{i=1..n} (q_i ^ k) = 1 via 100-iteration bisection on k in [0.01, 100]; then p_i = q_i ^ k",
+      "shin": "Solve sum_{i=1..n} (sqrt(z^2 + 4*(1 - z)*(q_i^2 / S)) - z) / (2*(1 - z)) = 1 for insider parameter z in [0, 1)",
+      "worst_case": "p_i = min_{m in {multiplicative, additive, power}} p_i^{(m)}  (least favorable fair win probability, conservative)",
+      "best_case": "p_i = max_{m in {multiplicative, additive, power}} p_i^{(m)}"
+    },
+    "weighted_consensus_fair_prob": "Given sharp book weights w_b > 0 (`books_used`, e.g., Pinnacle, Circa Vegas, BookMaker, BetOnline, FanDuel, Prophet X, Novig, Kalshi): p_fair = (sum_b w_b * p_{i,b}) / (sum_b w_b)",
+    "market_width_cents": "For 2-way American prices (A_1, A_2): width = |A_1 + A_2| when A_1 * A_2 < 0 (e.g., -115/+105 -> 10 cents; +105/-125 -> 20 cents), or (|A_1| - 100) + (|A_2| - 100) when both <= -100 (e.g., -110/-110 -> 20 cents). Default +EV filter (`default_oddsjam_filters=true` in module `32374`): `max_market_width = 50`, `max_odds = +200`.",
+    "positive_ev_percentage": "EV% = (p_fair * d_offer - 1) * 100 = (d_offer / d_fair - 1) * 100",
+    "kelly_bet_sizing_exact_js": {
+      "formula": "f_kelly = (((d_offer - 1) * p_fair - (1 - p_fair)) / (d_offer - 1)) * kellyMultiplier",
+      "defaults": "kellyBankroll = 1000, kellyMultiplier = 0.25 (Quarter-Kelly)",
+      "rounding_rule_from_eP": "raw = max(0, f_kelly) * bankroll; if raw > 50 -> round to nearest $10; else if raw < 5 -> round to nearest $1 (min $1); else -> round to nearest $5; capped at floor(liquidity) when liquidity > 0."
+    }
+  },
+  "3_arbitrage_low_hold_and_orderbook_blending_formulas": {
+    "source_modules": "OddsJam `0vfxnew2ur7pt.js` (`221789`), `01740z1-mx_5b.js` (`ey`), `227s3ofnba0l1.js` (`eo`, `eb`, `ev`, `tt`)",
+    "total_implied_probability": "R = 1 / d_1 + 1 / d_2",
+    "arbitrage_margin_percentage": "percentage (V2/V4 wire & UI badge) = round((1 - R) * 100, 2); true ROI on total stake = ((1 - R) / R) * 100%",
+    "low_hold_percentage": "hold% = (1 / d_1 + 1 / d_2 - 1) * 100 = (R - 1) * 100%",
+    "stake_rounding_ladder_eo": "Given primaryStake S_1 on minus-odds leg, ideal hedge stake is S_2 = (S_1 * d_1) / d_2. OddsJam tests rounding increments r in [null, 10, 5, 1] (`er = [null, 10, 5, 1]`, `ei = 0.45`): picks the coarsest rounded stake ($10, then $5, then $1) whose `minProfit > 0` and `minProfitPercentage > 0.45 * unroundedMinProfitPercentage`.",
+    "order_book_vwap_blending_eb": "For exchange legs (`liquidity_order_book` on Prophet X, Novig, Kalshi, Polymarket), sweeps price levels sorted best-to-worst (`d_level`), solving a 50-iteration bisection on partial level fill `t` so cumulative VWAP decimal odds `(sum d_k * s_k) / (sum s_k)` maintains `arb% >= min_percentage` (or `hold% <= min(maxHold, topHold + 1%)`) AND strictly increases total dollar profit (`blendedProfit >= originalProfit`)."
+  },
+  "4_middles_engine_formulas": {
+    "source_modules": "OddsJam `10d2eyc-fl30b.js` (`838709`), `17up68pp_gfx-.js` (`eg`), `227s3ofnba0l1.js` (`ts`, `ta`)",
+    "eligibility": "Same `(game_id, normalized_market, entity)` where `Over L_over` + `Under L_under` has `L_over < L_under` (`distance = L_under - L_over > 0`), or `Team A +S_A` + `Team B -S_B` has `S_A > S_B` (`distance = S_A - S_B > 0`).",
+    "primary_metric_and_sort": "`percentage = round((1 - (1/d_1 + 1/d_2)) * 100, 2)` (guaranteed arb profit % if > 0, or worst-case non-middle hold loss % if < 0), plus `distance` (line gap in points/goals/stats). Sortable by `percentage` (default DESC), `distance` (DESC), or `start_date`.",
+    "outcome_payouts": {
+      "only_leg_1_wins": "S_1 * d_1 - (S_1 + S_2)",
+      "only_leg_2_wins": "S_2 * d_2 - (S_1 + S_2)",
+      "both_hit_full_middle_distance_ge_1": "S_1 * d_1 + S_2 * d_2 - (S_1 + S_2)",
+      "push_middle_distance_eq_0_5": "Triggered when `distance === 0.5` (one integer line + one half-point line, e.g., Over 2 + Under 2.5 or Home +3 + Away -2.5). If score lands on the integer line: integer leg refunds (`net = 0`, payout = stake) and half-point leg wins full profit (`pushProfit = winningHalfPointPayout - winningHalfPointStake`)."
+    }
+  },
+  "5_o_n_books_scalable_architecture": {
+    "problem": "With B = 200 sportsbooks and K selections, naive pairwise enumeration takes O(B^2) = 40,000 pairs per line and explodes combinatorially when every user has a custom 'My Books' subset S subseteq {1..B} plus clone/white-label exclusions.",
+    "canonical_price_matrix_key": "Key = (fixture_id, market_id, entity_id_or_team_id, selection_side, line_points) -> SortedMaxHeapOrHashMap<book_id, Quote{price_decimal, price_american, liquidity, order_book, timestamp, locked, odd_id, clone_group_id}>",
+    "complexity_reduction": {
+      "step_1_ingest_o_1": "Each incoming scraper/SSE tick updates `Matrix[Key][book_id]` in O(1) time (or O(log B) in an indexed max-heap).",
+      "step_2_query_time_my_books_filter_o_b": "Given user's allowed book set `S_user` (and optional `S_hedge`), scan the 2 complementary selection buckets `Bucket_A` and `Bucket_B` once in O(|S_user|) <= 200 operations to find `best_A = argmax_{b in S_user} price_A[b]` (and all tied books at `best_A`) and `best_B = argmax_{b in S_hedge} price_B[b]` (excluding same book / same `clone_group_id` when required).",
+      "step_3_arb_and_hold_check_o_1": "Compute `R = 1 / d(best_A) + 1 / d(best_B)` in O(1). If `R < 1` -> Arbitrage (`(1 - R)*100%`); if `R >= 1` and `(R - 1)*100 <= max_hold` -> Low Hold. Zero O(B^2) pre-materialized pairs needed!",
+      "step_4_middles_across_lines_o_L_plus_B": "For a market with `L` active lines (typically L <= 15), compute `best_Over[line]` and `best_Under[line]` over `S_user` in O(L * |S_user|), maintain prefix max of `best_Over[l_1]` for `l_1 < l_2`, and emit top middle in O(L) (or O(L^2) <= 105 line pairs, completely independent of B^2!).",
+      "step_5_positive_ev_o_b": "Compute `p_fair` once per `(fixture_id, market_id, line)` from the sharp books (`Pinnacle`, `Circa`, etc., O(B_sharp) <= 10), then scan `b in S_user` in O(|S_user|) checking `p_fair * d(price[b]) > 1 + min_ev`."
+    }
+  }
+}

@@ -1,0 +1,17 @@
+# Scratch / downloaded vendor & raw bundle directories
+rea-repo/
+rea-cli/
+targets/
+external-refs/
+opticodds-docs/
+captures/
+
+# Large raw REA AST/semantic evidence graphs (>1MB); keep compact summaries & route extracts
+rea-evidence/*-evidence.json
+rea-evidence/opticodds-app-summary.json
+
+# OS / Python / Node artifacts
+__pycache__/
+*.pyc
+.DS_Store
+node_modules/

@@ -1,0 +1,318 @@
+{
+  "metadata": {
+    "target": "OddsJam (https://oddsjam.com) + OpticOdds (https://app.opticodds.com / https://api.opticodds.com/api/v3)",
+    "oddsjam_nextjs_build_id": "gIuDMJ9cv7RPNnnzn4hWU",
+    "rea_evidence_ids": [
+      "ev_e0789bc072f3c87ffb09364d3e4801d79456f2d57f914cdb3e70ac42c14e2f68",
+      "ev_130ab7ced069ee1979ca97ec3b350fb2d61825f4d9bbcac3c7f1a7b8d3652899"
+    ],
+    "request_signing": {
+      "bff_base_url": "https://oddsjam.com/api/backend/{path}",
+      "prod_api_origin": "https://api-prod.oddsjam.com/api",
+      "internal_server_origin": "http://django:8080/api",
+      "ws_origin": "wss://api-prod.oddsjam.com/ws",
+      "push_sse_origin": "https://oddsjam.com/api/push",
+      "hmac_headers": {
+        "Timestamp": "(Date.now() / 1000).toString()",
+        "Signature": "Hex(HMAC_SHA256(Timestamp, '-YlucqCFXFkUKkVF+NR0==Fg34W7<WHH'))",
+        "X-Timezone": "Intl.DateTimeFormat().resolvedOptions().timeZone",
+        "Cookie": "access_token=<jwt>; state=<US_STATE>"
+      },
+      "clock_skew_rejection": "HTTP 403 {\"detail\": \"Timestamp out of range...\"} -> throws TimestampError ('Clock Sync Error')"
+    }
+  },
+  "endpoints": [
+    {
+      "surface": "Arbitrage Tool (/betting-tools/arbitrage)",
+      "protocol": "HTTPS REST (Polled via OpportunityController / SWR)",
+      "method": "POST",
+      "url": "https://oddsjam.com/api/backend/v2/arbitrage",
+      "swr_cache_key": "redis-arbitrage?${JSON.stringify(filtersArray)}",
+      "poll_cadence": "Pre-Match: 3000ms | Live: 2000ms (user-configurable: 3s, 2s, 1s, 0.5s)",
+      "body_or_query_params": [
+        "sportsbooks[]",
+        "hedge_sportsbooks[]",
+        "sports[]",
+        "leagues[]",
+        "markets[]",
+        "granular_markets[]",
+        "min_percentage",
+        "max_percentage",
+        "min_odds",
+        "max_odds",
+        "min_liquidity_limit",
+        "min_expected_profit",
+        "bet_warnings[] (Risky, Same Game, Conflicting, Previously Placed)",
+        "in_game_status[] (live, stoppage)",
+        "start",
+        "end",
+        "live (boolean)",
+        "state",
+        "is_mobile",
+        "sort_field",
+        "sort_order",
+        "bet_size",
+        "stability (5 prematch / 2 live)",
+        "debug"
+      ],
+      "source_chunk": "1kci_kvta80wz.js (module 606381/485954), 227s3ofnba0l1.js (module 837978)"
+    },
+    {
+      "surface": "Middles Tool (/betting-tools/middles)",
+      "protocol": "HTTPS REST (Polled via OpportunityController / SWR)",
+      "method": "POST",
+      "url": "https://oddsjam.com/api/backend/v2/middle",
+      "swr_cache_key": "redis-middle?${JSON.stringify(filtersArray)}",
+      "poll_cadence": "Pre-Match: 3000ms | Live: 2000ms (3s/2s/1s/0.5s)",
+      "body_or_query_params": [
+        "sportsbooks[]",
+        "sports[]",
+        "leagues[]",
+        "markets[]",
+        "granular_markets[]",
+        "min_percentage",
+        "max_percentage",
+        "distance (minimum line gap, e.g. 0.5, 1, 2)",
+        "min_odds",
+        "max_odds",
+        "min_liquidity_limit",
+        "bet_warnings[]",
+        "in_game_status[]",
+        "start",
+        "end",
+        "live (boolean)",
+        "state",
+        "sort_field (percentage | distance | start_date)",
+        "sort_order"
+      ],
+      "source_chunk": "10d2eyc-fl30b.js (module 838709), 17up68pp_gfx-.js"
+    },
+    {
+      "surface": "Low Hold Tool (/betting-tools/low-hold)",
+      "protocol": "HTTPS REST (Polled via OpportunityController / SWR)",
+      "method": "POST",
+      "url": "https://oddsjam.com/api/backend/v2/hold",
+      "swr_cache_key": "redis-hold?${JSON.stringify(filtersArray)}",
+      "poll_cadence": "Pre-Match: 3000ms | Live: 2000ms",
+      "body_or_query_params": [
+        "sportsbook (primary playthrough book)",
+        "hedge_sportsbooks[]",
+        "sports[]",
+        "leagues[]",
+        "markets[]",
+        "granular_markets[]",
+        "max_percentage (max hold %)",
+        "min_odds",
+        "max_odds",
+        "min_liquidity_limit",
+        "bet_warnings[]",
+        "in_game_status[]",
+        "start",
+        "end",
+        "live",
+        "state",
+        "sort_field",
+        "sort_order"
+      ],
+      "source_chunk": "01740z1-mx_5b.js (module 684540/889556)"
+    },
+    {
+      "surface": "Positive EV Tool (/betting-tools/positive-ev) \u2014 Standard Mode",
+      "protocol": "HTTPS REST (Polled via OpportunityController / SWR)",
+      "method": "POST",
+      "url": "https://oddsjam.com/api/backend/v2/edge",
+      "swr_cache_key": "redis-edge?${JSON.stringify(filtersArray)}",
+      "poll_cadence": "Pre-Match: 3000ms | Live: 1000ms default (livePollingEdge=1s; configurable 3s/2s/1s/0.5s)",
+      "body_or_query_params": [
+        "sportsbooks[]",
+        "sports[]",
+        "leagues[]",
+        "markets[]",
+        "granular_markets[]",
+        "min_percentage",
+        "max_percentage",
+        "min_market_width",
+        "max_market_width (default 50)",
+        "min_odds",
+        "max_odds (default +200 when default_oddsjam_filters=true)",
+        "devig_book (no_vig_odds | pinnacle | circa_vegas | fanduel | bookmaker | betonline | kalshi)",
+        "devig_method (POWER | MULTIPLICATIVE | ADDITIVE | WORST_CASE | BEST_CASE)",
+        "cross_line_comparison (boolean)",
+        "default_oddsjam_filters (boolean)",
+        "min_rec_bet",
+        "min_liquidity_limit",
+        "bet_warnings[] (Previously Placed, Conflicting, Same Game)",
+        "in_game_status[]",
+        "start",
+        "end",
+        "live",
+        "state",
+        "sort_field (percentage | win_percentage | start_date)",
+        "sort_order"
+      ],
+      "source_chunk": "1xocg3r8qko1t.js (module 453063/973391), 2djdbstj_m140.js"
+    },
+    {
+      "surface": "Positive EV Tool \u2014 Custom EV Formula Real-Time Push",
+      "protocol": "WebSocket (WSS) + REST Ticket Handshake",
+      "method": "POST -> WSS",
+      "url": "POST https://oddsjam.com/api/backend/ws/auth -> wss://api-prod.oddsjam.com/ws?ticket={ticket}",
+      "poll_cadence": "Event-driven push; 5000ms heartbeat check, 60000ms heartbeat timeout, 120000ms empty-stream timeout",
+      "body_or_query_params": [
+        "Client->Server frame: {\"type\":\"set_filters\",\"filters\":{...searchParams,\"ev_formula\":{\"book_weights\":[{\"sportsbook\":string,\"weight\":number}]},\"devig_method\":string,\"live\":boolean}}",
+        "Server->Client frames: welcome (connection_id), ev_hit (connection_id, payload.opportunities[], payload.game_id, payload.market, payload.game_data), heartbeat, error"
+      ],
+      "source_chunk": "2ndz25lk6c6y0.js, 227s3ofnba0l1.js (WsManager class th)"
+    },
+    {
+      "surface": "Prediction Market Arbitrage (/prediction/arbitrage)",
+      "protocol": "HTTPS REST",
+      "method": "POST",
+      "url": "https://oddsjam.com/api/backend/pm-arb",
+      "poll_cadence": "2000ms live / 3000ms prematch",
+      "body_or_query_params": [
+        "live (boolean)",
+        "sort_field (percentage | max_profit | event_start_time)",
+        "sort_order (asc | desc)",
+        "debug"
+      ],
+      "source_chunk": "227s3ofnba0l1.js"
+    },
+    {
+      "surface": "Promo Converter (/betting-tools/promo-converter)",
+      "protocol": "HTTPS REST",
+      "method": "POST",
+      "url": "https://oddsjam.com/api/backend/v2/promo-converter",
+      "swr_cache_key": "redis-promo-converter?${JSON.stringify(filters)}",
+      "poll_cadence": "3000ms",
+      "body_or_query_params": [
+        "sportsbook",
+        "hedge_sportsbooks[]",
+        "promo_type",
+        "bonus_amount",
+        "state",
+        "live"
+      ],
+      "source_chunk": "1xocg3r8qko1t.js (module 256453)"
+    },
+    {
+      "surface": "Pinned / Expanded Opportunity Drawer \u2014 Live Line-Shop & De-Vig",
+      "protocol": "HTTPS REST (3000ms per-pinned-row poller)",
+      "method": "GET",
+      "url": "https://oddsjam.com/api/backend/game/{game_id}/odds_with_no_vig (Edge/Arb) | https://oddsjam.com/api/backend/game/{game_id}/odds (Middle/Hold/Promo/Momentum)",
+      "poll_cadence": "3000ms while opportunity drawer is pinned/open",
+      "body_or_query_params": [
+        "market_name",
+        "bet_name (repeatable for all_bet_names / both legs)",
+        "target_bet_name",
+        "devig_method",
+        "devig_book",
+        "custom_ev_formula (JSON)",
+        "exclude_algo_odds",
+        "sportsbooks",
+        "player_id",
+        "state"
+      ],
+      "source_chunk": "227s3ofnba0l1.js (startLiveOddsPolling / buildLiveOddsUrl), 0isawrkbwv_36.js"
+    },
+    {
+      "surface": "Opportunity Expiration Feedback & Stale Odds Reporting",
+      "protocol": "HTTPS REST",
+      "method": "POST",
+      "url": "https://oddsjam.com/api/backend/v2/betting-tools/expire | https://oddsjam.com/api/backend/bets/stale-odds-report",
+      "poll_cadence": "On first pinned live-odds poll if isExpired===true, or user report click",
+      "body_or_query_params": [
+        "expire: {hash_id, is_live, is_redis_search: true}",
+        "stale-odds-report: {gameId, betId, market, bettingToolType, hideType, sportsbook, reportedBetName}"
+      ],
+      "source_chunk": "227s3ofnba0l1.js (notifyExpired), 03ljhxg0521ru.js"
+    },
+    {
+      "surface": "OddsJam Odds Screen (/[sportOrLeague]/screen/[market] & /odds-screen)",
+      "protocol": "HTTPS REST (Initial Hydration) + AG-Grid / Virtual Grid",
+      "method": "GET",
+      "url": "https://oddsjam.com/api/backend/oddscreen/v2/game/data | /oddscreen/v2/game/alt_data | /oddscreen/v2/game/markets",
+      "poll_cadence": "Initial hydration + on filter change; live updates via SSE",
+      "body_or_query_params": [
+        "game/data: sport, league, state, market_name, is_future (0|1), game_status_filter, previous_odds, opening_odds, game_date_filter, end_game_date_filter, scylla=1",
+        "game/alt_data: game_id, market_name, bet_name, player_id",
+        "game/markets: sport, league, excludeFutures"
+      ],
+      "source_chunk": "0epc-dx679fq4.js, 20_3oa2wx0bv2.js"
+    },
+    {
+      "surface": "OddsJam Odds Screen \u2014 Real-Time Odds & Lock Stream",
+      "protocol": "SSE (EventSource)",
+      "method": "GET",
+      "url": "https://oddsjam.com/api/push/internal/odds/stream",
+      "poll_cadence": "Real-time server push; Redis Stream cursor resumption",
+      "body_or_query_params": [
+        "sport",
+        "league",
+        "market (repeatable)",
+        "is_main=true",
+        "game_id (repeatable)",
+        "games_latest_event_id",
+        "games_scores_latest_event_id",
+        "locked_odds_latest_event_id",
+        "consensus_latest_event_id",
+        "Named SSE events: open, error, odds (locked=false), locked-odds (locked=true)"
+      ],
+      "source_chunk": "20_3oa2wx0bv2.js (module 451552)"
+    },
+    {
+      "surface": "OddsJam Odds Screen \u2014 Live Scores & Injury Stream",
+      "protocol": "SSE (EventSource)",
+      "method": "GET",
+      "url": "https://oddsjam.com/api/push/internal/game-updates/stream",
+      "poll_cadence": "Real-time server push",
+      "body_or_query_params": [
+        "sport",
+        "league",
+        "latest_event_id",
+        "Named SSE events: scores, injury-notifications"
+      ],
+      "source_chunk": "0epc-dx679fq4.js"
+    },
+    {
+      "surface": "OpticOdds Pro Screen (app.opticodds.com/screen)",
+      "protocol": "HTTPS REST + SSE (EventSource)",
+      "method": "GET",
+      "url": "https://app.opticodds.com/api/backend/screen/data | /api/backend/screen/alt-lines | /api/push/internal/odds/stream | /api/push/internal/notifications/stream",
+      "poll_cadence": "Initial columnar hydration + O(1) update_index SSE mutation batched at 100ms (Ju=100)",
+      "body_or_query_params": [
+        "screen/data returns {columns[], rows[], update_index: {\"fixture:market:sel:line\": {r, p, l, liq}}}",
+        "SSE events: odds, locked-odds, notification"
+      ],
+      "source_chunk": "SportsbookDropdown-C5oVNJFn.js, screen-BQgYK2Of.js"
+    },
+    {
+      "surface": "OpticOdds Underlying v3 B2B API & Streams",
+      "protocol": "HTTPS REST + SSE",
+      "method": "GET / POST",
+      "url": "https://api.opticodds.com/api/v3/fixtures/odds | /fixtures/active | /markets | /market-types | /sportsbooks | /players | /teams | /stream/odds/{sport} | /stream/results/{sport} | /stream/futures/{sport}",
+      "poll_cadence": "SSE real-time push (retry: 5000ms, ping keepalive, last_entry_id cursor)",
+      "body_or_query_params": [
+        "Header: X-Api-Key or query key=",
+        "/fixtures/odds: fixture_id[] (max 5), sportsbook[] (max 5), market[], is_main, player_id[], team_id[], odds_format",
+        "/stream/odds/{sport}: sportsbook[], league[], fixture_id[], market[], is_main, last_entry_id"
+      ],
+      "source_chunk": "opticodds-docs/pages/reference__*.md"
+    },
+    {
+      "surface": "Deep-Link & Direct-Bet Execution Gateway",
+      "protocol": "HTTPS REST (302 Redirect or textResponse=true)",
+      "method": "GET / POST",
+      "url": "GET /api/backend/deep-link?oddId={gameId}:{book}:{market}:{bet}&platform={desktop|ios|android}&betSize={stake} | GET /api/backend/deep-link-books?platform={platform} | POST /api/backend/v2/direct-bet/{kalshi|prophet_x}/create-order",
+      "poll_cadence": "On bet click",
+      "body_or_query_params": [
+        "oddId",
+        "platform (desktop | ios | android)",
+        "betSize",
+        "state",
+        "textResponse=true (used by .oj-helper-installed Chrome extension)"
+      ],
+      "source_chunk": "0539qwscd1_qv.js (module 919562), 0jv_jy72dfyr2.js"
+    }
+  ]
+}
